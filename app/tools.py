@@ -125,6 +125,9 @@ def listar_estoque() -> dict:
     Utilize para análises gerais de estoque, identificação de
     produtos com estoque baixo ou esgotado e consultas por nome
     ou categoria quando o código do produto não for informado.
+    Não utilize esta ferramenta para consultas de produtos
+    específicos quando nenhuma informação de identificação
+    tiver sido fornecida.
     """
     try:
         resultado = listar_produtos()
