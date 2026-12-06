@@ -46,9 +46,35 @@ def test_dados_invalidos():
 
         print(resultado)
 
+def test_json_malformado():
+    resposta_simulada = httpx.Response(
+        status_code=200,
+        request=httpx.Request(
+            "GET", "http://localhost:8000/produtos/PRD-001"
+        ),
+        content='{"codigo": "PRD-001",',
+        headers={"Content-Type": "application/json"}
+    )
+
+    with patch(
+        "app.stock_api.httpx.get",
+        return_value=resposta_simulada
+    ):
+        resultado = consultar_estoque.invoke(
+            {"codigo": "PRD-001"}
+        )
+
+        assert resultado["ok"] is False
+        assert resultado["erro"] == "dados_invalidos"
+
+        print(resultado)
+
 if __name__ == "__main__":
     test_timeout()
     print("Teste de timeout aprovado.")
 
     test_dados_invalidos()
     print("Teste de dados inválidos aprovado.")
+
+    test_json_malformado()
+    print("Teste de JSON malformado aprovado.")
