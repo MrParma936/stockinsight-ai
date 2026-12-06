@@ -1,5 +1,8 @@
 from langgraph.graph import StateGraph, MessagesState, START, END
-from langchain.messages import SystemMessage
+from langchain.messages import SystemMessage, AIMessage
+from app.tools import consultar_estoque, listar_estoque
+from langgraph.prebuilt import ToolNode, tools_condition
+from langgraph.errors import GraphRecursionError
 
 from app.llm import modelo
 
@@ -20,10 +23,23 @@ Siga estas regras:
 - Responda perguntas conceituais sobre gestão de estoque.
 - Não realize alterações nos registros de estoque.
 - Recuse educadamente solicitações fora do seu escopo.
+- Utilize os indicadores quantitativos calculados pelas
+  ferramentas quando estiverem disponíveis.
+- Quando uma ferramenta retornar "ok": false, informe
+  a falha ao usuário sem inventar dados.
+- Não repita uma consulta com os mesmos argumentos
+  quando o produto não for encontrado.
+- Em caso de indisponibilidade ou falha de comunicação
+  com a API, informe o problema ao usuário e não repita
+  automaticamente a consulta.
 """
 
+tools = [consultar_estoque, listar_estoque]
+
+modelo_com_tools = modelo.bind_tools(tools)
+
 def agente_node(state: MessagesState):
-    resposta = modelo.invoke([
+    resposta = modelo_com_tools.invoke([
         SystemMessage(content=INSTRUCOES),
         *state["messages"]
     ])
@@ -33,17 +49,54 @@ def agente_node(state: MessagesState):
 builder = StateGraph(MessagesState)
 
 builder.add_node("agente", agente_node)
+builder.add_node("tools", ToolNode(tools))
 
 builder.add_edge(START, "agente")
-builder.add_edge("agente", END)
+
+builder.add_conditional_edges(
+    "agente",
+    tools_condition,
+    {
+        "tools": "tools",
+        "__end__": END
+    }
+)
+
+builder.add_edge("tools", "agente")
 
 grafo = builder.compile()
 
-if __name__ == "__main__":
-    saida = grafo.invoke({
-        "messages": [
-            ("user", "Qual é a importância do estoque mínimo?")
-        ]
-    })
+def executar_agente(pergunta: str) -> dict:
+    try:
+        return grafo.invoke(
+            {
+                "messages": [
+                    ("user", pergunta)
+                ]
+            },
+            config={"recursion_limit": 10}
+        )
 
-    print(saida["messages"][-1].content)
+    except GraphRecursionError:
+        return {
+            "messages": [
+                AIMessage(
+                    content="Não foi possível concluir a análise "
+                            "dentro do limite de execução do agente."
+                )
+            ]
+        }
+
+if __name__ == "__main__":
+    saida = executar_agente(
+        "Como está o estoque do produto PRD-001?"
+    )
+
+    for mensagem in saida["messages"]:
+        print(type(mensagem).__name__)
+        print(mensagem.content)
+
+        if hasattr(mensagem, "tool_calls"):
+            print("Tool calls:", mensagem.tool_calls)
+
+        print("-" * 50)
