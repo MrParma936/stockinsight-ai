@@ -1,0 +1,6 @@
+{'ok': False, 'erro': 'timeout', 'mensagem': 'A API excedeu o tempo limite de resposta.'}
+Teste de timeout aprovado.
+{'ok': False, 'erro': 'dados_invalidos', 'mensagem': 'A API retornou dados em formato inválido.'}
+Teste de dados inválidos aprovado.
+{'ok': False, 'erro': 'dados_invalidos', 'mensagem': 'A API retornou dados em formato inválido.'}
+Teste de JSON malformado aprovado.
