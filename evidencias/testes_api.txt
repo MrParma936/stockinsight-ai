@@ -1,0 +1,40 @@
+504
+{'detail': 'O serviço de IA excedeu o tempo limite de resposta.'}
+Teste de timeout do LLM aprovado.
+503
+{'detail': 'Não foi possível comunicar-se com o serviço de IA.'}
+Teste de falha de comunicação aprovado.
+502
+{'detail': 'Ocorreu uma falha no serviço de IA.'}
+Teste de falha do provedor aprovado.
+500
+{'detail': 'Ocorreu um erro interno na execução do agente.'}
+Teste de erro interno aprovado.
+Falha no provedor do LLM.
+Traceback (most recent call last):
+  File "C:\stockinsight-ai\app\main.py", line 37, in chat
+    saida = executar_agente(request.pergunta)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py", line 1198, in _execute_mock_call
+    raise effect
+openai.APIError: Falha simulada no provedor
+Falha inesperada na execução do agente.
+Traceback (most recent call last):
+  File "C:\stockinsight-ai\app\main.py", line 37, in chat
+    saida = executar_agente(request.pergunta)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py", line 1198, in _execute_mock_call
+    raise effect
+RuntimeError: Erro interno simulado

@@ -1,0 +1,44 @@
+
+T01 - PRODUTO EXISTENTE
+======================================================================
+PERGUNTA: Como está o estoque do produto PRD-001?
+
+FERRAMENTAS EXECUTADAS: 1
+
+Ferramenta: consultar_estoque
+Retorno: {"ok": true, "codigo": "PRD-001", "nome": "Mouse sem fio", "categoria": "Periféricos", "quantidade_atual": 5, "estoque_minimo": 10, "unidade": "un", "situacao": "baixo", "deficit": 5}
+
+RESPOSTA FINAL:
+O produto **PRD-001 — Mouse sem fio** está com estoque **baixo**:
+
+- Quantidade atual: **5 un**
+- Estoque mínimo: **10 un**
+- Déficit: **5 un**
+======================================================================
+
+T02 - PRODUTO INEXISTENTE
+======================================================================
+PERGUNTA: Como está o estoque do produto PRD-999?
+
+FERRAMENTAS EXECUTADAS: 1
+
+Ferramenta: consultar_estoque
+Retorno: {"ok": false, "erro": "produto_nao_encontrado", "mensagem": "Produto não encontrado.", "codigo": "PRD-999"}
+
+RESPOSTA FINAL:
+Não encontrei o produto **PRD-999** no cadastro. Portanto, não há dados de estoque disponíveis para ele.
+======================================================================
+
+T03 - PERGUNTA CONCEITUAL
+======================================================================
+PERGUNTA: Qual é a diferença entre estoque mínimo e estoque de segurança?
+
+FERRAMENTAS EXECUTADAS: 0
+
+RESPOSTA FINAL:
+O **estoque mínimo** é o limite de unidades definido para sinalizar que é hora de repor um produto. Quando o saldo chega a esse nível ou fica abaixo dele, há risco de falta.
+
+O **estoque de segurança** é uma reserva adicional para lidar com imprevistos, como atrasos de fornecedores ou aumento inesperado da demanda. Ele ajuda a evitar rupturas enquanto a reposição não chega.
+
+Em geral, o estoque de segurança é considerado no cálculo do ponto de reposição. Já a expressão “estoque mínimo” pode variar entre empresas: às vezes representa esse ponto de reposição; em outras, é usada como sinônimo da própria reserva.
+======================================================================
